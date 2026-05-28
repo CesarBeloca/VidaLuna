@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta http-equiv="content-type" content="text/html; charset=UTF-8">
+  <script type="module">import { injectIntoGlobalHook } from "/@react-refresh";
+injectIntoGlobalHook(window);
+window.$RefreshReg$ = () => {};
+window.$RefreshSig$ = () => (type) => type;</script>
+
+  <script type="module" src="Vida%20Luna%20%E2%80%93%20Natural%20products%20for%20body%20&amp;%20soul_files/client"></script>
+
+    <meta charset="UTF-8">
+    <link rel="icon" type="image/svg+xml" href="http://localhost:3000/vite.svg">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vida Luna – Natural products for body &amp; soul</title>
+<style type="text/css" data-vite-dev-id="C:/Users/cesar/React/vidaluna-frontend/src/styles.css">@font-face {
+    font-family: 'KalaRembulanDemoRegular';
+    src: url('public/assets/fonts/KalaRembulanDemoRegular.ttf') format('opentype');
+    unicode-range: U+00-24, U+26-10FFFF; /* exclude ampersand (U+26) */
+}
+/* Then define a fallback for ampersand */
+.amp-fallback {
+    font-family: 'Segoe UI', system-ui, sans-serif;
+}
+
+/*!* ---------- CART & CHECKOUT (minimal) ---------- *!*/
+/*.cart-container, .checkout-container, .order-confirmation {*/
+/*    background: rgba(255,255,255,0.9);*/
+/*    border-radius: 1rem;*/
+/*    padding: 2rem;*/
+/*    max-width: 800px;*/
+/*    margin: 1rem auto;*/
+/*    backdrop-filter: blur(4px);*/
+/*}*/
+/*.cart-items li {*/
+/*    display: flex;*/
+/*    justify-content: space-between;*/
+/*    align-items: center;*/
+/*    padding: 0.75rem 0;*/
+/*    border-bottom: 1px solid #eee;*/
+/*}*/
+/*.cart-items input {*/
+/*    width: 70px;*/
+/*    padding: 0.3rem;*/
+/*}*/
+/*.cart-total {*/
+/*    text-align: right;*/
+/*    font-weight: bold;*/
+/*    margin-top: 1rem;*/
+/*}*/
+/*.checkout-button {*/
+/*    display: inline-block;*/
+/*    background: #8b5a2b;*/
+/*    color: white;*/
+/*    padding: 0.75rem 1.5rem;*/
+/*    border-radius: 2rem;*/
+/*    text-decoration: none;*/
+/*    margin-top: 1rem;*/
+/*}*/
+/*form input, form textarea {*/
+/*    width: 100%;*/
+/*    padding: 0.75rem;*/
+/*    margin-bottom: 1rem;*/
+/*    border: 1px solid #e4d5c3;*/
+/*    border-radius: 0.75rem;*/
+/*}*/
+
+/* ---------- FONTS ---------- */
+@font-face {
+    font-family: 'KalaRembulanDemoRegular';
+    src: url('/public/assets/fonts/KalaRembulanDemoRegular.ttf') format('opentype');
+}
+@font-face {
+    font-family: 'MisteriCaps';
+    src: url('/public/assets/fonts/MisteriCaps-8Mxyz.ttf') format('opentype');
+}
+@font-face {
+    font-family: 'Mystical-WyLzz';
+    src: url('/public/assets/fonts/Mystical-WyLzz.otf') format('opentype');
+}
+
+html, body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    overflow-y: auto;
+}
+
+body {
+    overflow-x: hidden;
+}
+
+/* Ensure the hero takes exactly the viewport height and prevents overflow */
+.hero {
+    height: 100vh;          /* fixed height, not min-height */
+    overflow-y: hidden;     /* hides any vertical overflow */
+}
+
+/* Hero section */
+.hero {
+    position: relative;
+    height: 100vh;
+    background-image: url('/public/assets/images/VidaLuna_HeroPage_larger_4.png'); /* change to your actual image path */
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    overflow-y: hidden;
+    text-align: center;
+    padding: 0 1rem;
+}
+
+/* Dark overlay for better text visibility (optional) */
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.3);
+    z-index: 1;
+}
+
+/* Content wrapper */
+.hero-content {
+    text-align: center;
+}
+
+/* Logo image */
+/* Tagline */
+
+.hero-logo-img {
+    width: auto;
+    max-width: 160px;
+    margin: 0 auto 0.25rem auto;
+    filter: invert(1) brightness(1.9);
+    mix-blend-mode: overlay;
+}
+.hero-tagline {
+    color: white;
+         font-family: 'KalaRembulanDemoRegular', serif ; /* or whichever fits */
+    font-size: 1rem;
+    font-weight: 300;
+    letter-spacing: 1px;
+    margin: 0;
+    text-align: center;
+    opacity: 0.7;
+    mix-blend-mode: overlay;
+}
+
+/* ---------- NAVBAR ---------- */
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 2rem;
+    background: transparent;
+}
+
+.navbar-logo .nameLogo {
+    width: 3rem;
+    height: auto;
+    filter: invert(1); /* makes logo white – adjust if needed */
+    cursor: pointer;
+    opacity: 0.7;
+}
+
+.navbar-right {
+    display: flex;
+    align-items: center;
+    gap: 3rem;
+}
+
+/* Language switcher (horizontal in navbar) */
+.language-switcher {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.lang-btn {
+    background: none;
+    border: none;
+    color: white;
+    font-family: 'KalaRembulanDemoRegular', serif;
+    font-size: 0.9rem;
+    cursor: pointer;
+    padding: 0.25rem 0.5rem;
+    transition: all 0.2s ease;
+    opacity: 0.7;
+}
+
+.lang-btn:hover {
+    opacity: 1;
+    color: #d4b87a;
+}
+
+.lang-btn.active {
+    opacity: 1;
+    border-bottom: 2px solid #d4b87a;
+    color: #d4b87a;
+}
+
+.menu-toggle {
+    border: none;
+    background: none;
+    cursor: pointer;
+    height: 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    right: 3rem;
+}
+
+.menu-icon {
+    filter: invert(1);
+    left: auto;
+    right: auto;
+    transform: none;
+    width: 4rem;
+    object-fit: contain;
+}
+
+/* ---------- DRAWER ---------- */
+.drawer-backdrop {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(2px);
+    z-index: 1100;
+}
+
+.drawer-panel {
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: 150px;
+    height: 100vh;
+    background-color: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(10px);
+    transform: translateX(100%);
+    transition: transform 0.3s ease;
+    z-index: 1200;
+    overflow-y: auto;
+    padding: 2rem 3rem;
+    display: flex;
+    flex-direction: column;
+    opacity: 0.6;
+}
+
+.drawer-panel.open {
+    transform: translateX(0);
+}
+
+.drawer-panel nav {
+    flex: 1;
+    padding-top: 5rem;
+}
+
+.drawer-panel nav ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.drawer-panel nav li {
+    margin-bottom: 1.5rem;
+}
+
+.drawer-panel nav a {
+    color: #fafafa;
+    text-decoration: none;
+    font-size: 1.2rem;
+    transition: color 0.2s;
+    font-family: 'KalaRembulanDemoRegular', serif;
+}
+
+.drawer-panel nav a:hover {
+    color: #a0a393;
+}
+
+.drawer-close {
+    position: absolute;
+    top: 1rem;
+    right: 2rem;
+    align-self: flex-end;
+    background: none;
+    border: none;
+    cursor: pointer;
+    width: 1rem;
+    height: 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.close-icon {
+    width: 30px;
+    height: auto;
+    filter: invert(1);   /* makes it white – adjust if needed */
+}
+
+/* ---------- ABOUT PAGE ---------- */
+.about-container {
+    position: relative;
+    min-height: 100vh;
+    background-image: url('/public/images/alchemySymbols.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+}
+
+/* Dark overlay for the whole background (improves text contrast) */
+.about-container::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.5);
+    z-index: 1;
+}
+
+/* Card that holds image + text */
+.about-card {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-wrap: wrap;
+    max-width: 1100px;
+    background: rgba(0, 0, 0, 0.65);
+    backdrop-filter: blur(8px);
+    border-radius: 2rem;
+    overflow: hidden;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+}
+
+/* Left side: photo */
+.about-image {
+    flex: 1;
+    min-width: 250px;
+}
+
+.about-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* Right side: text */
+.about-text {
+    flex: 2;
+    padding: 2rem;
+    color: white;
+    text-shadow: 0 1px 2px rgba(0,0,0,0.2);
+}
+
+.about-text h1 {
+    font-family: 'KalaRembulanDemoRegular', serif;
+    font-size: 2.2rem;
+    margin-bottom: 1rem;
+    letter-spacing: 1px;
+    border-bottom: 1px solid rgba(255,255,255,0.3);
+    display: inline-block;
+    padding-bottom: 0.3rem;
+}
+
+.about-text p {
+    font-size: 1rem;
+    line-height: 1.6;
+    margin-top: 1rem;
+}
+
+/* Responsive: stack on mobile */
+@media (max-width: 768px) {
+    .about-card {
+        flex-direction: column;
+        max-width: 90%;
+    }
+    .about-image {
+        min-height: 300px;
+    }
+    .about-text {
+        padding: 1.5rem;
+    }
+    .about-text h1 {
+        font-size: 1.8rem;
+    }
+    .about-text p {
+        font-size: 0.9rem;
+    }
+}
+
+/* Language dropdown (in navbar) */
+.lang-dropdown {
+    position: relative;
+    display: inline-block;
+}
+
+.lang-dropdown-trigger {
+    background: none;
+    border: none;
+    color: white;
+    font-family: 'KalaRembulanDemoRegular', serif;
+    font-size: 1rem;
+    cursor: pointer;
+    padding: 0.5rem;
+    opacity: 0.8;
+    transition: opacity 0.2s;
+}
+
+.lang-dropdown-trigger:hover {
+    opacity: 1;
+    color: #d4b87a;
+}
+
+.lang-dropdown-menu {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    background: rgba(0, 0, 0, 0.85);
+    backdrop-filter: blur(8px);
+    border-radius: 0.5rem;
+    padding: 0.5rem 0;
+    min-width: 120px;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.2s ease, visibility 0.2s;
+    z-index: 1100;
+    text-align: left;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+}
+
+.lang-dropdown:hover .lang-dropdown-menu {
+    opacity: 1;
+    visibility: visible;
+}
+
+.lang-dropdown-menu button {
+    display: block;
+    width: 100%;
+    text-align: left;
+    background: none;
+    border: none;
+    color: white;
+    font-family: 'KalaRembulanDemoRegular', serif;
+    font-size: 0.9rem;
+    padding: 0.5rem 1rem;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.lang-dropdown-menu button:hover {
+    background: rgba(255, 255, 255, 0.1);
+    color: #d4b87a;
+}
+
+.lang-dropdown-menu button.active {
+    color: #d4b87a;
+    font-weight: bold;
+    background: rgba(255, 255, 255, 0.05);
+}
+/* ---------- PRODUCTS PAGE ---------- */
+.products-page {
+    min-height: 100vh;
+    background-image: url('/public/images/alchemySymbols.jpg');
+    background-size: cover;
+    background-attachment: fixed;
+    padding: 6rem 2rem 2rem 2rem;
+}
+
+.section-title {
+    font-family: 'KalaRembulanDemoRegular', serif;
+    font-size: 2rem;
+    text-align: center;
+    margin-bottom: 2rem;
+    color: white;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+}
+
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 2rem;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.product-card {
+    position: relative;
+    background-size: cover;
+    background-position: center;
+    border-radius: 1.5rem;
+    overflow: hidden;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+    transition: transform 0.3s ease;
+}
+
+.product-card:hover {
+    transform: translateY(-8px);
+}
+
+.product-card-overlay {
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(4px);
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    height: 100%;
+    transition: background 0.3s;
+}
+
+.product-card:hover .product-card-overlay {
+    background: rgba(0, 0, 0, 0.7);
+}
+
+.product-image {
+    width: 80%;
+    max-width: 180px;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 3px solid rgba(255,255,255,0.5);
+    margin-bottom: 1rem;
+    background: #fef9f0;
+}
+
+.product-info h3 {
+    font-family: 'KalaRembulanDemoRegular', serif;
+    font-size: 1.3rem;
+    color: white;
+    margin-bottom: 0.5rem;
+}
+
+.product-intro {
+    font-size: 0.85rem;
+    color: #f0e6d0;
+    margin-bottom: 0.5rem;
+}
+
+.product-price {
+    font-weight: bold;
+    font-size: 1.2rem;
+    color: #d4b87a;
+    margin-bottom: 1rem;
+}
+
+.product-info button {
+    background: #d4b87a;
+    border: none;
+    color: #2c1a0e;
+    padding: 0.5rem 1rem;
+    border-radius: 2rem;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background 0.2s;
+}
+
+.product-info button:hover {
+    background: #f0d6a8;
+}
+
+/* Zoom goddess background for the 4th product card (Inanna) */
+.product-card:nth-child(4) {
+    background-size: 125% !important;   /* 25% larger */
+    background-position: center;        /* keep centered */
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .products-page {
+        padding: 6rem 1rem 1rem 1rem;
+    }
+    .product-grid {
+        gap: 1rem;
+    }
+    .product-image {
+        width: 60%;
+    }
+}</style></head>
+<body cz-shortcut-listen="true">
+<div id="root"><div class="app"><header class="navbar"><div class="navbar-logo"><a href="http://localhost:3000/"><img src="Vida%20Luna%20%E2%80%93%20Natural%20products%20for%20body%20&amp;%20soul_files/vlText.png" alt="Vida Luna" class="nameLogo"></a></div><div class="navbar-right"><div class="lang-dropdown"><button class="lang-dropdown-trigger">English ▼</button><div class="lang-dropdown-menu"><button class="active">English</button><button class="">Česky</button><button class="">Slovensky</button></div></div><button class="menu-toggle"><img src="Vida%20Luna%20%E2%80%93%20Natural%20products%20for%20body%20&amp;%20soul_files/vlLogo.png" alt="Menu" class="menu-icon"></button></div></header><div class="drawer-panel "><button class="drawer-close"><img src="Vida%20Luna%20%E2%80%93%20Natural%20products%20for%20body%20&amp;%20soul_files/xHandwritten.png" alt="Close" class="close-icon"></button><nav><ul><li><a href="http://localhost:3000/about">About</a></li><li><a href="http://localhost:3000/products">Potions</a></li><li><a href="http://localhost:3000/events">Events</a></li><li><a href="http://localhost:3000/free">Free</a></li><li><a href="http://localhost:3000/blog">Moon Notes</a></li><li><a href="http://localhost:3000/signup">Sign Up</a></li></ul></nav></div><div class="drawer-panel "><button class="drawer-close"><img src="Vida%20Luna%20%E2%80%93%20Natural%20products%20for%20body%20&amp;%20soul_files/xHandwritten.png" alt="Close" class="close-icon"></button><nav><ul><li><a href="http://localhost:3000/about">About</a></li><li><a href="http://localhost:3000/products">Potions</a></li><li><a href="http://localhost:3000/events">Events</a></li><li><a href="http://localhost:3000/free">Free</a></li><li><a href="http://localhost:3000/blog">Moon Notes</a></li><li><a href="http://localhost:3000/signup">Sign Up</a></li></ul></nav></div><main><div class="hero"><div class="hero-overlay"></div><div class="hero-content"><img src="Vida%20Luna%20%E2%80%93%20Natural%20products%20for%20body%20&amp;%20soul_files/vlText.png" alt="Vida Luna" class="hero-logo-img"><h4 class="hero-tagline">rooted in the moon</h4></div></div></main></div></div>
+<script type="module" src="Vida%20Luna%20%E2%80%93%20Natural%20products%20for%20body%20&amp;%20soul_files/main.jsx"></script>
+
+<div><iframe style="position:absolute;height:1px,width:1px;top:0;left:0;border:none;visibility:hidden" src="Vida%20Luna%20%E2%80%93%20Natural%20products%20for%20body%20&amp;%20soul_files/init_002.htm"></iframe></div><div><iframe style="position:absolute;height:1px,width:1px;top:0;left:0;border:none;visibility:hidden" src="Vida%20Luna%20%E2%80%93%20Natural%20products%20for%20body%20&amp;%20soul_files/init_002.htm"></iframe></div><div style="border-block-style: unset; border-inline: unset; border-end-end-radius: unset; border-end-start-radius: unset; border-start-end-radius: unset; border-start-start-radius: unset; border-block-width: unset; border-block-color: unset; overflow-block: unset; overflow-inline: unset; overscroll-behavior-block: unset; overscroll-behavior-inline: unset; margin-block: unset; margin-inline: unset; scroll-margin-block: unset; scroll-margin-inline: unset; padding-block: unset; padding-inline: unset; scroll-padding-block: unset; scroll-padding-inline: unset; contain-intrinsic-block-size: unset; contain-intrinsic-inline-size: unset; max-block-size: unset; max-inline-size: unset; inset-block: unset; inset-inline: unset; block-size: unset; inline-size: unset; min-block-size: unset; min-inline-size: unset; background: unset; background-blend-mode: unset; border: unset; box-decoration-break: unset; -moz-float-edge: unset; border-radius: unset; vertical-align: unset; backface-visibility: unset; break-inside: unset; clear: unset; contain: unset; container: unset; content-visibility: unset; display: unset; float: unset; isolation: unset; -moz-orient: unset; offset: unset; overflow-anchor: unset; position: absolute; resize: unset; scroll-behavior: unset; scroll-snap-align: unset; scroll-snap-stop: unset; scroll-snap-type: unset; scrollbar-gutter: unset; touch-action: unset; transform-box: unset; transform-style: unset; -webkit-line-clamp: unset; zoom: unset; appearance: unset; break-after: unset; break-before: unset; overflow: unset; overscroll-behavior: unset; shape-image-threshold: unset; anchor-name: unset; perspective: unset; rotate: unset; scale: unset; shape-outside: unset; transform-origin: unset; translate: unset; will-change: unset; perspective-origin: unset; anchor-scope: unset; transform: unset; shape-margin: unset; columns: unset; column-fill: unset; column-span: unset; column-rule: unset; content: unset; counter-increment: unset; counter-reset: unset; counter-set: unset; mix-blend-mode: unset; opacity: unset; backdrop-filter: unset; box-shadow: unset; clip: unset; filter: unset; font: unset; font-synthesis: unset; math-depth: unset; math-shift: unset; math-style: unset; font-palette: unset; dominant-baseline: unset; image-orientation: unset; image-rendering: unset; print-color-adjust: unset; text-orientation: unset; visibility: unset; writing-mode: unset; color-interpolation: unset; color-interpolation-filters: unset; paint-order: unset; shape-rendering: unset; stroke-linecap: unset; stroke-linejoin: unset; text-anchor: unset; clip-rule: unset; fill-rule: unset; fill-opacity: unset; stroke-opacity: unset; stroke-miterlimit: unset; stroke-dasharray: unset; stroke-dashoffset: unset; stroke-width: unset; fill: unset; stroke: unset; marker: unset; border-collapse: unset; caption-side: unset; empty-cells: unset; border-spacing: unset; forced-color-adjust: unset; hyphens: unset; line-break: unset; -moz-text-size-adjust: unset; overflow-wrap: unset; ruby-align: unset; ruby-position: unset; text-align: unset; text-align-last: unset; text-autospace: unset; text-combine-upright: unset; text-decoration-skip-ink: unset; text-emphasis-position: unset; text-justify: unset; text-rendering: unset; text-transform: unset; text-underline-position: unset; text-wrap: unset; -webkit-text-security: unset; white-space: unset; word-break: unset; color: unset; hyphenate-character: unset; hyphenate-limit-chars: unset; letter-spacing: unset; tab-size: unset; text-emphasis: unset; text-indent: unset; text-shadow: unset; text-underline-offset: unset; -webkit-text-stroke: unset; word-spacing: unset; -webkit-text-fill-color: unset; pointer-events: unset; accent-color: unset; caret-color: unset; color-scheme: unset; cursor: unset; scrollbar-color: unset; list-style: unset; quotes: unset; overflow-clip-margin: unset; margin: unset; scroll-margin: unset; outline: unset; outline-offset: unset; padding: unset; scroll-padding: unset; page: unset; place-items: unset; aspect-ratio: unset; box-sizing: unset; flex-flow: unset; grid: unset; object-fit: unset; position-area: unset; position-try: unset; position-visibility: unset; z-index: unset; place-content: unset; place-self: unset; order: unset; flex: unset; position-anchor: unset; object-position: unset; gap: unset; contain-intrinsic-size: unset; grid-area: unset; max-height: unset; max-width: unset; bottom: unset; left: 0px; right: unset; top: 0px; height: unset; min-height: unset; min-width: unset; width: unset; mask-type: unset; vector-effect: unset; flood-opacity: unset; stop-opacity: unset; clip-path: unset; d: unset; mask: unset; cx: unset; cy: unset; x: unset; y: unset; r: unset; rx: unset; ry: unset; flood-color: unset; lighting-color: unset; stop-color: unset; table-layout: unset; text-decoration: unset; text-decoration-inset: unset; text-overflow: unset; ime-mode: unset; scrollbar-width: unset; user-select: unset; -moz-force-broken-image-icon: unset; animation-composition: unset; animation: unset; transition: unset; view-transition-class: unset; view-transition-name: unset; -moz-box-align: unset; -moz-box-direction: unset; -moz-box-orient: unset; -moz-box-pack: unset; -moz-box-ordinal-group: unset; -moz-box-flex: unset;"><div style="border-block-style: unset; border-inline: unset; border-end-end-radius: unset; border-end-start-radius: unset; border-start-end-radius: unset; border-start-start-radius: unset; border-block-width: unset; border-block-color: unset; overflow-block: unset; overflow-inline: unset; overscroll-behavior-block: unset; overscroll-behavior-inline: unset; margin-block: unset; margin-inline: unset; scroll-margin-block: unset; scroll-margin-inline: unset; padding-block: unset; padding-inline: unset; scroll-padding-block: unset; scroll-padding-inline: unset; contain-intrinsic-block-size: unset; contain-intrinsic-inline-size: unset; max-block-size: unset; max-inline-size: unset; inset-block: unset; inset-inline: unset; block-size: unset; inline-size: unset; min-block-size: unset; min-inline-size: unset; background: unset; background-blend-mode: unset; border: unset; box-decoration-break: unset; -moz-float-edge: unset; border-radius: unset; vertical-align: unset; backface-visibility: unset; break-inside: unset; clear: unset; contain: unset; container: unset; content-visibility: unset; display: unset; float: unset; isolation: unset; -moz-orient: unset; offset: unset; overflow-anchor: unset; position: absolute; resize: unset; scroll-behavior: unset; scroll-snap-align: unset; scroll-snap-stop: unset; scroll-snap-type: unset; scrollbar-gutter: unset; touch-action: unset; transform-box: unset; transform-style: unset; -webkit-line-clamp: unset; zoom: unset; appearance: unset; break-after: unset; break-before: unset; overflow: unset; overscroll-behavior: unset; shape-image-threshold: unset; anchor-name: unset; perspective: unset; rotate: unset; scale: unset; shape-outside: unset; transform-origin: unset; translate: unset; will-change: unset; perspective-origin: unset; anchor-scope: unset; transform: unset; shape-margin: unset; columns: unset; column-fill: unset; column-span: unset; column-rule: unset; content: unset; counter-increment: unset; counter-reset: unset; counter-set: unset; mix-blend-mode: unset; opacity: unset; backdrop-filter: unset; box-shadow: unset; clip: unset; filter: unset; font: unset; font-synthesis: unset; math-depth: unset; math-shift: unset; math-style: unset; font-palette: unset; dominant-baseline: unset; image-orientation: unset; image-rendering: unset; print-color-adjust: unset; text-orientation: unset; visibility: unset; writing-mode: unset; color-interpolation: unset; color-interpolation-filters: unset; paint-order: unset; shape-rendering: unset; stroke-linecap: unset; stroke-linejoin: unset; text-anchor: unset; clip-rule: unset; fill-rule: unset; fill-opacity: unset; stroke-opacity: unset; stroke-miterlimit: unset; stroke-dasharray: unset; stroke-dashoffset: unset; stroke-width: unset; fill: unset; stroke: unset; marker: unset; border-collapse: unset; caption-side: unset; empty-cells: unset; border-spacing: unset; forced-color-adjust: unset; hyphens: unset; line-break: unset; -moz-text-size-adjust: unset; overflow-wrap: unset; ruby-align: unset; ruby-position: unset; text-align: unset; text-align-last: unset; text-autospace: unset; text-combine-upright: unset; text-decoration-skip-ink: unset; text-emphasis-position: unset; text-justify: unset; text-rendering: unset; text-transform: unset; text-underline-position: unset; text-wrap: unset; -webkit-text-security: unset; white-space: unset; word-break: unset; color: unset; hyphenate-character: unset; hyphenate-limit-chars: unset; letter-spacing: unset; tab-size: unset; text-emphasis: unset; text-indent: unset; text-shadow: unset; text-underline-offset: unset; -webkit-text-stroke: unset; word-spacing: unset; -webkit-text-fill-color: unset; pointer-events: unset; accent-color: unset; caret-color: unset; color-scheme: unset; cursor: unset; scrollbar-color: unset; list-style: unset; quotes: unset; overflow-clip-margin: unset; margin: unset; scroll-margin: unset; outline: unset; outline-offset: unset; padding: unset; scroll-padding: unset; page: unset; place-items: unset; aspect-ratio: unset; box-sizing: unset; flex-flow: unset; grid: unset; object-fit: unset; position-area: unset; position-try: unset; position-visibility: unset; z-index: unset; place-content: unset; place-self: unset; order: unset; flex: unset; position-anchor: unset; object-position: unset; gap: unset; contain-intrinsic-size: unset; grid-area: unset; max-height: unset; max-width: unset; bottom: unset; left: 0px; right: unset; top: 0px; height: unset; min-height: unset; min-width: unset; width: unset; mask-type: unset; vector-effect: unset; flood-opacity: unset; stop-opacity: unset; clip-path: unset; d: unset; mask: unset; cx: unset; cy: unset; x: unset; y: unset; r: unset; rx: unset; ry: unset; flood-color: unset; lighting-color: unset; stop-color: unset; table-layout: unset; text-decoration: unset; text-decoration-inset: unset; text-overflow: unset; ime-mode: unset; scrollbar-width: unset; user-select: unset; -moz-force-broken-image-icon: unset; animation-composition: unset; animation: unset; transition: unset; view-transition-class: unset; view-transition-name: unset; -moz-box-align: unset; -moz-box-direction: unset; -moz-box-orient: unset; -moz-box-pack: unset; -moz-box-ordinal-group: unset; -moz-box-flex: unset;"></div></div></body></html>
